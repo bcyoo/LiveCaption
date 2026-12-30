@@ -1,0 +1,17 @@
+syntax = "proto3";
+package demo;
+option csharp_namespace = "CaptionEngine.Transport";
+service ScriptedRecognizer {
+    rpc Stream (stream Sample) returns (stream Caption);
+}
+message Sample {
+    int32 index = 1;
+    bytes pcm = 2;
+}
+message Caption {
+    int32 index = 1;
+    int32 segment = 2;
+    string text = 3;
+    bool final = 4;
+    int32 peak = 5;
+}
